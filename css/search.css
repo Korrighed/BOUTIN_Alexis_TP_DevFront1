@@ -1,0 +1,69 @@
+#search-bar {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    border-radius: 0.4rem;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px;
+    margin-top: 1rem;
+    z-index: 100;
+}
+
+#search-input {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 0.4rem;
+    font-size: 0.9rem;
+    width: 250px;
+    outline: none;
+    color: #2c3e50;
+    height: 38px;
+    box-sizing: border-box;
+}
+
+#search-input::placeholder {
+    color: #95a5a6;
+}
+
+#search-input:focus {
+    box-shadow: inset 0 0 0 2px #0078b4;
+}
+
+#geoloc-btn {
+    padding: 0;
+    border: none;
+    background: white;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    width: 38px;
+    flex-shrink: 0;
+}
+
+#geoloc-btn:hover {
+    background: #f0f0f0;
+}
+
+#geoloc-btn:active {
+    background: #e0e0e0;
+}
+
+#geoloc-btn.active {
+    background: #4a90e2;
+}
+
+#geoloc-btn.active:hover {
+    background: #357abd;
+}
+
+.geoloc-icon {
+    width: 20px;
+    height: 20px;
+}

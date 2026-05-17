@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang='fr'>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Born éléctrique NC</title>
+    <link rel='stylesheet' href='main.css'>
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css'>
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/leaflet-control-locate@0.80.0/dist/L.Control.Locate.min.css'>
+    <script type="module" src="main.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.umd.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/leaflet-control-locate@0.80.0/dist/L.Control.Locate.umd.js'></script>
+</head>
+
+<body>
+    <div id="map"></div>
+
+    <div id="sidebar">
+        <div id="sidebar-header">
+            <h2 id="sidebar-station"></h2>
+            <button id="sidebar-close">
+                <img src="css/images/x-solid-full.svg" alt="Fermer" />
+            </button>
+        </div>
+
+        <hr class="sidebar-divider">
+
+        <div class="sidebar-slots">
+            <img src="css/images/plug-solid-full.svg" alt="Prises" class="sidebar-icon" />
+            <span id="sidebar-slots"></span>points de charge
+        </div>
+
+        <table class="info-generale">
+            <caption>Informations générales</caption>
+            <tbody>
+                <tr>
+                    <th>Adresse</th>
+                    <td id="sidebar-adresse"></td>
+                </tr>
+                <tr>
+                    <th>Commune</th>
+                    <td id="sidebar-commune"></td>
+                </tr>
+                <tr>
+                    <th>Gestionnaire</th>
+                    <td id="sidebar-operateur"></td>
+                </tr>
+                <tr>
+                    <th>Aménageur</th>
+                    <td id="sidebar-amenageur"></td>
+                </tr>
+                <tr>
+                    <th>Commercial</th>
+                    <td id="sidebar-commercial"></td>
+                </tr>
+                <tr>
+                    <th>ID Station</th>
+                    <td id="sidebar-id"></td>
+                </tr>
+                <tr>
+                    <th>Observations</th>
+                    <td id="sidebar-observations"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div id="search-bar">
+            <input type="text" id="search-input" placeholder="Rechercher (ville, nom...)">
+            <button id="geoloc-btn" title="Trouver la borne la plus proche">
+                <img src="css/images/marker-icon-red.svg" alt="Itinéraire" class="geoloc-icon">
+            </button>
+        </div>
+    </div>
+
+</body>
+
+</html>

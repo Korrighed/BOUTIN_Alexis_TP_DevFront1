@@ -1,0 +1,14 @@
+@import "css/leaflet.css";
+@import "css/leafletMap.css";
+@import "css/sidebar.css";
+@import "css/search.css";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+}
