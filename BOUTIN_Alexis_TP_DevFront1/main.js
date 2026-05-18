@@ -202,6 +202,8 @@ $(document).ready(function () {
     let markerMap = {};
     let markers;
 
+    L.Icon.Default.imagePath = './css/images/';
+
     $.ajax({
         url: './data/bornes-elec.json',
         dataType: 'json'
