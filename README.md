@@ -2,6 +2,21 @@
 
 Site : https://korrighed.github.io/BOUTIN_Alexis_TP_DevFront1/
 
+## Développement local
+
+### Option 1 — Vite (recommandé)
+
+```bash
+npm install
+npm run dev
+```
+
+### Option 2 — VS Code Live Server
+
+Installer l'extension [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) (`ritwickdey.LiveServer`), puis clic droit sur `index.html` → **Open with Live Server**.
+
+> Un serveur local est obligatoire (le chargement du JSON `$.ajax` échoue en `file://`).
+
 ## Commandes
 
 | Commande | Action |
