@@ -1,9 +1,10 @@
 .leaflet-routing-container, .leaflet-routing-error {
     width: 320px;
     background-color: white;
-    padding-top: 4px;
+    padding: 4px 0.3rem;
     transition: all 0.2s ease;
     box-sizing: border-box;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
 }
 
 .leaflet-control-container .leaflet-routing-container-hide {
@@ -31,13 +32,16 @@
     margin-top: 20px;
 }
 
+.leaflet-routing-geocoders {
+    max-height: none;
+    overflow-y: visible;
+}
+
 .leaflet-routing-alt, .leaflet-routing-geocoders, .leaflet-routing-error {
     padding: 6px;
     margin-top: 2px;
     margin-bottom: 6px;
     border-bottom: 1px solid #ccc;
-    max-height: 320px;
-    overflow-y: auto;
     transition: all 0.2s ease;
 }
 
@@ -78,20 +82,6 @@
 .leaflet-routing-alt tr:hover {
     background-color: #eee;
     cursor: pointer;
-}
-
-.leaflet-routing-alt::-webkit-scrollbar {
-    width: 8px;
-}
-
-.leaflet-routing-alt::-webkit-scrollbar-track {
-    border-radius: 2px;
-    background-color: #eee;
-}
-
-.leaflet-routing-alt::-webkit-scrollbar-thumb {
-    border-radius: 2px;
-    background-color: #888;
 }
 
 .leaflet-routing-icon {
@@ -269,11 +259,21 @@
     margin-left: 10px !important;
 }
 
-@media only screen and (max-width: 640px) {
+@media only screen and (max-width: 768px) {
     .leaflet-routing-container {
+        position: fixed !important;
+        top: 0 !important;
+        right: calc(-45vw - 10px) !important;
+        left: auto !important;
+        width: 45vw;
+        height: 35vh;
+        overflow-y: auto;
+        border-radius: 0.5rem 0 0 0.5rem;
+        transition: right 0.3s ease;
         margin: 0 !important;
-        padding: 0 !important;
-        width: 100%;
-        height: 100%;
+    }
+
+    .leaflet-routing-container:not(.leaflet-routing-container-hide) {
+        right: 0 !important;
     }
 }

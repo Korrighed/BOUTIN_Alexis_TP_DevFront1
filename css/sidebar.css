@@ -5,7 +5,7 @@
     width: 300px;
     height: 100vh;
     background: rgb(237, 250, 255);
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     padding: 1rem;
     transition: left 0.3s ease;
     z-index: 1000;
@@ -127,4 +127,38 @@ table.info-generale td {
     color: #2c3e50;
     word-break: break-word;
     text-align: center;
+}
+
+@media (max-width: 768px) {
+    #sidebar {
+        width: 45vw;
+        height: 70vh;
+        left: calc(-45vw - 10px);
+        padding-left: 0.4rem;
+        padding-right: 0.4rem;
+        overflow-x: hidden;
+    }
+
+    #sidebar.open {
+        left: 0;
+    }
+
+    table.info-generale tr {
+        display: flex;
+        flex-direction: column;
+    }
+
+    table.info-generale th,
+    table.info-generale td {
+        width: 100%;
+        text-align: left;
+    }
+
+    table.info-generale th {
+        padding-bottom: 0.1rem;
+    }
+
+    table.info-generale td {
+        padding-top: 0;
+    }
 }
