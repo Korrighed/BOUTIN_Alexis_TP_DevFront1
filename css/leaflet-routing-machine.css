@@ -1,7 +1,7 @@
 .leaflet-routing-container, .leaflet-routing-error {
     width: 320px;
     background-color: white;
-    padding: 0rem 0.3rem;
+    padding: 0 0.3rem;
     transition: all 0.2s ease;
     box-sizing: border-box;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
@@ -116,7 +116,6 @@
 }
 
 .leaflet-routing-geocoders input {
-    width: 303px;
     width: calc(100% - 4px);
     line-height: 1.67;
     border: 1px solid #ccc;

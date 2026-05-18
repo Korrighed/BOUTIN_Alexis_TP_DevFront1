@@ -4,7 +4,7 @@ import { viteStaticCopy } from 'vite-plugin-static-copy'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd())
   return {
-    base: env.VITE_BASE,
+    base: env.VITE_BASE || '/',
     build: {
       outDir: 'BOUTIN_Alexis_TP_DevFront1',
     },
@@ -16,6 +16,7 @@ export default defineConfig(({ mode }) => {
           { src: 'data', dest: '.' },
           { src: 'css/images/**', dest: '' },
           { src: 'css/leaflet.routing.icons.png', dest: 'css' },
+          { src: 'css/routing-icon.png', dest: 'css' },
         ]
       })
     ],

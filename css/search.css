@@ -1,3 +1,24 @@
+#map-error {
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #c0392b;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.4rem;
+    font-size: 0.85rem;
+    z-index: 2000;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+#map-error.visible {
+    opacity: 1;
+}
+
 #search-bar {
     position: fixed;
     top: 10px;
@@ -14,7 +35,7 @@
 }
 
 #sidebar.open ~ #search-bar {
-    left: 360px;
+    left: 316px;
 }
 
 #search-input {
