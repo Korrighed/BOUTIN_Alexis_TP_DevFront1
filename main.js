@@ -1,3 +1,12 @@
+/* ---- Notifications ---- */
+
+function showMapError(message) {
+    const $err = $('#map-error');
+    $err.text(message).addClass('visible');
+    clearTimeout($err.data('timer'));
+    $err.data('timer', setTimeout(function () { $err.removeClass('visible'); }, 3500));
+}
+
 /* ---- Popup / Sidebar ---- */
 
 function initPopup() {
@@ -64,6 +73,7 @@ function initSearch(map, markerMap, markers, cleanGeolocMarkers, updateRoute) {
                     Number.parseFloat(borne.geo_point_2d.lon)
                 ], 15);
                 openPopup(borne);
+                if (updateRoute) updateRoute(borne);
                 $('#search-input').val(borne.nom_station || '');
                 $results.empty().removeClass('open');
             });
@@ -219,8 +229,9 @@ $(document).ready(function () {
 
         markers = L.layerGroup();
         bornes.forEach(function (borne, index) {
-            const lat = Number.parseFloat(borne.geo_point_2d.lat);
-            const lng = Number.parseFloat(borne.geo_point_2d.lon);
+            const lat = Number.parseFloat(borne.geo_point_2d?.lat);
+            const lng = Number.parseFloat(borne.geo_point_2d?.lon);
+            if (isNaN(lat) || isNaN(lng)) return;
             const marker = L.marker([lat, lng])
                 .on('click', function () {
                     openPopup(borne);
@@ -302,12 +313,15 @@ $(document).ready(function () {
                 return;
             }
 
+            if ($(this).prop('disabled')) return;
+            $(this).prop('disabled', true);
+
             try {
                 userLocation = await getUserLocation();
                 const nearest = findNearestBorne(userLocation, bornes, knnIndex);
 
                 if (!nearest) {
-                    alert('Aucune borne trouvée');
+                    showMapError('Aucune borne trouvée');
                     return;
                 }
 
@@ -337,7 +351,9 @@ $(document).ready(function () {
                 ], 13);
 
             } catch (error) {
-                alert('Erreur : ' + error.message);
+                showMapError('Erreur : ' + error.message);
+            } finally {
+                $('#geoloc-btn').prop('disabled', false);
             }
         });
 
