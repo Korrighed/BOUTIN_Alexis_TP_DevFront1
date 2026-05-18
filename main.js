@@ -33,12 +33,9 @@ function initSearch(markerMap, markers, cleanGeolocMarkers, updateRoute) {
 
         if (query) {
             const foundBorne = findBorneByQuery(query, markerMap);
-            if (foundBorne && updateRoute) {
-                updateRoute(foundBorne);
-                return;
-            }
-            if (cleanGeolocMarkers) {
-                cleanGeolocMarkers();
+            if (foundBorne) {
+                openPopup(foundBorne);
+                if (updateRoute) updateRoute(foundBorne);
             }
         }
 

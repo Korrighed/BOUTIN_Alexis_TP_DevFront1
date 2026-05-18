@@ -12,12 +12,19 @@
 }
 
 .leaflet-routing-container h2 {
-    font-size: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a4f6e;
+    margin: 0.4rem 0 0.1rem;
+    padding: 0 0.5rem;
 }
 
 .leaflet-routing-container h3 {
-    font-size: 12px;
+    font-size: 0.8rem;
     font-weight: normal;
+    color: #3d7a99;
+    margin: 0 0 0.5rem;
+    padding: 0 0.5rem;
 }
 
 .leaflet-routing-collapsible .leaflet-routing-geocoders {
@@ -52,6 +59,20 @@
 
 .leaflet-routing-alt table {
     border-collapse: collapse;
+    width: 100%;
+}
+
+.leaflet-routing-alt td {
+    padding: 0.25rem 0.3rem;
+    vertical-align: middle;
+}
+
+.leaflet-routing-alt tr:nth-child(odd) {
+    background-color: rgba(0, 120, 180, 0.05);
+}
+
+.leaflet-routing-alt tr:nth-child(even) {
+    background-color: #ffffff;
 }
 
 .leaflet-routing-alt tr:hover {

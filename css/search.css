@@ -1,15 +1,20 @@
 #search-bar {
-    position: sticky;
-    bottom: 0;
+    position: fixed;
+    top: 10px;
+    left: 50px;
+    z-index: 1100;
     background: white;
-    border-radius: 0.4rem;
-    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
     display: flex;
     align-items: center;
     gap: 5px;
     padding: 5px;
-    margin-top: 1rem;
-    z-index: 100;
+    transition: left 0.3s ease;
+}
+
+#sidebar.open ~ #search-bar {
+    left: 360px;
 }
 
 #search-input {
