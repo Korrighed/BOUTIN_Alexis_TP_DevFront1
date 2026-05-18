@@ -27,19 +27,56 @@ function closePopup() {
 
 /* ---- Recherche ---- */
 
-function initSearch(markerMap, markers, cleanGeolocMarkers, updateRoute) {
+function initSearch(map, markerMap, markers, cleanGeolocMarkers, updateRoute) {
     $('#search-input').on('input', function () {
         const query = $(this).val().toLowerCase();
 
-        if (query) {
-            const foundBorne = findBorneByQuery(query, markerMap);
-            if (foundBorne) {
-                openPopup(foundBorne);
-                if (updateRoute) updateRoute(foundBorne);
-            }
+        filterBornes(query, markerMap, markers);
+
+        const $results = $('#search-results');
+        $results.empty();
+
+        if (!query) {
+            $results.removeClass('open');
+            return;
         }
 
-        filterBornes(query, markerMap, markers);
+        const matches = Object.values(markerMap).filter(function (entry) {
+            return matchesBorne(entry.borne, query);
+        });
+
+        if (matches.length === 1) {
+            const borne = matches[0].borne;
+            map.setView([
+                Number.parseFloat(borne.geo_point_2d.lat),
+                Number.parseFloat(borne.geo_point_2d.lon)
+            ], 15);
+            $results.removeClass('open');
+            return;
+        }
+
+        matches.forEach(function (entry) {
+            const borne = entry.borne;
+            const $item = $('<div class="search-result-item"></div>').text(borne.nom_station || '—');
+            $item.on('click', function () {
+                map.setView([
+                    Number.parseFloat(borne.geo_point_2d.lat),
+                    Number.parseFloat(borne.geo_point_2d.lon)
+                ], 15);
+                openPopup(borne);
+                $('#search-input').val(borne.nom_station || '');
+                $results.empty().removeClass('open');
+            });
+            $results.append($item);
+        });
+
+        $results.toggleClass('open', matches.length > 0);
+    });
+
+    $(document).on('click', function (e) {
+        if (!$(e.target).closest('#search-bar').length) {
+            $('#search-results').empty().removeClass('open');
+        }
     });
 }
 
@@ -183,7 +220,10 @@ $(document).ready(function () {
             const lat = Number.parseFloat(borne.geo_point_2d.lat);
             const lng = Number.parseFloat(borne.geo_point_2d.lon);
             const marker = L.marker([lat, lng])
-                .on('click', function () { openPopup(borne); })
+                .on('click', function () {
+                    openPopup(borne);
+                    mymap.setView([lat, lng], 15);
+                })
                 .addTo(markers);
             markerMap[index] = { marker: marker, borne: borne };
         });
@@ -210,7 +250,7 @@ $(document).ready(function () {
         initPopup();
 
         const geolocControls = initGeolocation(mymap, bornes, markerMap, knnIndex);
-        initSearch(markerMap, markers, geolocControls.cleanGeolocMarkers, geolocControls.updateRoute);
+        initSearch(mymap, markerMap, markers, geolocControls.cleanGeolocMarkers, geolocControls.updateRoute);
 
     }).fail(function () {
         console.error('Erreur lors du chargement de bornes-elec.json');
