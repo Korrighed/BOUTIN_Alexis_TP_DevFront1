@@ -1,7 +1,7 @@
 .leaflet-routing-container, .leaflet-routing-error {
     width: 320px;
     background-color: white;
-    padding: 4px 0.3rem;
+    padding: 0rem 0.3rem;
     transition: all 0.2s ease;
     box-sizing: border-box;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
@@ -18,6 +18,7 @@
     color: #1a4f6e;
     margin: 0.4rem 0 0.1rem;
     padding: 0 0.5rem;
+    text-align: center;
 }
 
 .leaflet-routing-container h3 {
@@ -38,7 +39,7 @@
 }
 
 .leaflet-routing-alt, .leaflet-routing-geocoders, .leaflet-routing-error {
-    padding: 6px;
+    padding: 0.5rem 0.4rem;
     margin-top: 2px;
     margin-bottom: 6px;
     border-bottom: 1px solid #ccc;
