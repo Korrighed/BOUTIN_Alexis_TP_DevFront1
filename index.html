@@ -6,11 +6,12 @@
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Born éléctrique NC</title>
     <link rel='stylesheet' href='main.css'>
-    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css'>
-    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/leaflet-control-locate@0.80.0/dist/L.Control.Locate.min.css'>
-    <script type="module" src="main.js"></script>
-    <script src='https://cdn.jsdelivr.net/npm/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.umd.js'></script>
-    <script src='https://cdn.jsdelivr.net/npm/leaflet-control-locate@0.80.0/dist/L.Control.Locate.umd.js'></script>
+    <link rel='stylesheet' href='css/leaflet-routing-machine.css'>
+    <script defer src='js/min/leaflet.js'></script>
+    <script defer src='js/min/jquery-4.0.0.min.js'></script>
+    <script defer src='js/min/leaflet-knn.js'></script>
+    <script defer src='js/min/leaflet-routing-machine.js'></script>
+<script defer src='main.js'></script>
 </head>
 
 <body>
@@ -27,7 +28,7 @@
         <hr class="sidebar-divider">
 
         <div class="sidebar-slots">
-            <img src="css/images/plug-solid-full.svg" alt="Prises" class="sidebar-icon" />
+            <img src="css/images/plug.svg" alt="Prises" class="sidebar-icon" />
             <span id="sidebar-slots"></span>points de charge
         </div>
 

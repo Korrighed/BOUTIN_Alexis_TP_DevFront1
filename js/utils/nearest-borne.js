@@ -1,19 +1,13 @@
-import { calculateDistance } from './distance.js';
+export function findNearestBorne(userLocation, bornes, knnIndex) {
+    const results = knnIndex.nearest(
+        L.latLng(userLocation.lat, userLocation.lng),
+        1
+    );
 
-export function findNearestBorne(userLocation, bornes) {
-    let nearest = null;
-    let minDistance = Infinity;
+    if (!results.length) return null;
 
-    bornes.forEach((borne, index) => {
-        const lat = Number.parseFloat(borne.geo_point_2d.lat);
-        const lng = Number.parseFloat(borne.geo_point_2d.lon);
-        const distance = calculateDistance(userLocation.lat, userLocation.lng, lat, lng);
+    const result = results[0];
+    const index = result.layer.feature.properties.index;
 
-        if (distance < minDistance) {
-            minDistance = distance;
-            nearest = { borne, index, distance };
-        }
-    });
-
-    return nearest;
+    return { borne: bornes[index], index: index, distance: result.distance };
 }

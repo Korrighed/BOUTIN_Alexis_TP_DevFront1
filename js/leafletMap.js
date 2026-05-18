@@ -2,7 +2,7 @@ import { initSearch } from './search.js';
 import { initPopup, openPopup } from './popup.js';
 import { getUserLocationFromMap, initLocateControl } from './utils/locate.js';
 import { findNearestBorne } from './utils/nearest-borne.js';
-import { displayRoute } from './services/routing.js';
+import { displayRoute, removeRoute } from './services/routing.js';
 import { createUserMarker, createRedMarker, removeMarkerFromMap } from './utils/markers.js';
 
 $(document).ready(function () {
@@ -39,9 +39,28 @@ $(document).ready(function () {
         });
         markers.addTo(mymap);
 
+        // ---- Etape 3b : Construire l'index KNN
+        const borneGeoJSON = {
+            type: 'FeatureCollection',
+            features: bornes.map(function (borne, index) {
+                return {
+                    type: 'Feature',
+                    geometry: {
+                        type: 'Point',
+                        coordinates: [
+                            Number.parseFloat(borne.geo_point_2d.lon),
+                            Number.parseFloat(borne.geo_point_2d.lat)
+                        ]
+                    },
+                    properties: { index: index }
+                };
+            })
+        };
+        const knnIndex = leafletKnn(L.geoJSON(borneGeoJSON));
+
         // ---- Etape 4 : Initialiser popup et recherche
         initPopup();
-        const geolocControls = initGeolocation(mymap, bornes, markerMap);
+        const geolocControls = initGeolocation(mymap, bornes, markerMap, knnIndex);
         initSearch(markerMap, markers, geolocControls.cleanGeolocMarkers, geolocControls.updateRoute);
         initLocateControl(mymap);
 
@@ -49,14 +68,14 @@ $(document).ready(function () {
         console.error('Erreur lors du chargement de bornes-elec.json');
     });
 
-    function initGeolocation(map, bornes, markerMap) {
+    function initGeolocation(map, bornes, markerMap, knnIndex) {
         let userMarker = null;
         let borneMarker = null;
         let userLocation = null;
         let geolocActive = false;
-        let geolocPermissionAsked = false;
 
         function resetState() {
+            removeRoute(map);
             removeMarkerFromMap(userMarker, map);
             removeMarkerFromMap(borneMarker, map);
             userMarker = null;
@@ -100,15 +119,9 @@ $(document).ready(function () {
                 return;
             }
 
-            if (!geolocPermissionAsked) {
-                const confirmed = confirm('Souhaitez-vous être géolocalisé ?');
-                geolocPermissionAsked = true;
-                if (!confirmed) return;
-            }
-
             try {
                 userLocation = await getUserLocationFromMap();
-                const nearest = findNearestBorne(userLocation, bornes);
+                const nearest = findNearestBorne(userLocation, bornes, knnIndex);
 
                 if (!nearest) {
                     alert('Aucune borne trouvée');
